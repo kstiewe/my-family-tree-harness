@@ -58,6 +58,11 @@ the workspace `places.yaml` notes).
 - Without `exac=1` the search adds many spelling variants (Kowalski → Kowalewski …). For a surname
   overview use the exact mode; for finding a person, try both.
 - A given name in the query also matches some foreign forms of the name.
+- **A widow is indexed under her late husband's surname.** In a remarriage the bride's surname column can hold her previous
+  married name, and "Uwagi" adds "ona: z d. Nowak, wdowa po Jan Kowalski" (the groom: "wdowiec po …"). A couple found by the
+  bride's given name and the groom's surname ("Józef Przykładny × Anna Kowalska, 1911") may thus be a widower of 55 and a widow
+  of 46 — unlikely parents of a child born a year later. Read the remarks before you rank candidates, then search both earlier
+  marriages (as a couple, with the maiden name) to complete the picture.
 - 20th-century deaths often have the age or the year of birth in "Uwagi" (married women: the
   maiden name). Listing all deaths of a surname in a region and period, without a given name,
   finds children who died young.
@@ -116,6 +121,17 @@ the workspace `places.yaml` notes).
   and attach it with `file`. Do not print these links: they carry tokens.
 - Books are chronological: estimate the file from the unit's years (121 files for 1918–1945 ≈ 4 per year, fewer in war years),
   open it, read the year in the page header and step from there.
+- **The download tokens belong to the unit.** The `dir` and `znak` of the `op=download` link are the same for every file of one
+  unit; only `plik=NNN.JPG` changes, so one file page is enough to fetch any file of the book (keep the tokens out of notes).
+  Downloading the full JPEG and reading crops of it (the record-number column, one record) is faster than the canvas viewer.
+- **Gaps in the file numbers are not always gaps in the book.** A unit can list files 001–178 with some numbers missing; compare
+  the page numbers printed on neighbouring files. Pages that follow on (file 012 = pp. 40–41, file 015 = pp. 42–43) mean only
+  skipped numbers; a jump (file 050 = pp. 98–99, file 053 = pp. 102–103) means unphotographed pages — records on them exist only
+  as index entries. A spread may also be photographed twice (once with an inserted slip lifted).
+- **A baptism with a marriage note links two records.** A margin note such as "Copul. die 12/XI 908" on a baptism confirms that
+  the groom of that marriage is this child — the strongest tie between a birth and a later marriage of a common name.
+- **Lubgens photos** (`fotolubgens.lubgens.eu`), linked from some rows of the south-eastern regions, can be direct JPEG links to
+  photographed civil-registry books (`…/USC_<office>/…/<book>/<n>.jpg`): the file opens and saves as is.
 - **Galician marriage books** (Austrian partition; Latin printed forms "Liber copulatorum" from about 1900) give the groom's
   and the bride's date and place of birth ("natus hic 4/III 1893"), age, house number and parents. That is enough to tell
   namesakes apart: a groom with the right name and the right parents' surnames, but born three years before the person on the

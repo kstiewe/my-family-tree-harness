@@ -81,6 +81,15 @@ church, because a filial church often has its own cemetery.
   sibling's spouse, say) is the strongest sign that the grave next to him is that of the family's parents.
 - **Coverage**: search a common given name ("Jan", "Maria") — dozens of hits show a filled database, while a common surname
   may honestly give 0 in a small village.
+- **The search matches letters as typed**: "Kozlowsk" does not find "Kozłowski", so search both spellings of a surname with
+  ł/l, ś/s and the like. It searches the surname and the given name, not the maiden name in "(zd. …)": a woman buried under a
+  later married name cannot be found by her maiden name. A given-name search for her generation lists candidates, but without
+  another clue none of them can be linked.
+- **Every cemetery within the radius**: read the select field of `/szukaj`, keep the cemeteries within about 25 km of the
+  family's places (test the slugs; a 404 means a wrong slug, the cemetery page shows the parish's postal address), and run the
+  same search on each. A surname found in a neighbouring parish's cemetery, with birth years a generation earlier, is worth an
+  index search: settlers of one parish after 1945 often came together from one region, so the birthplace of the old generation
+  (from the index) can point to the region a related family came from.
 
 **A parish's own finder** (e.g. `cmentarz-<town>.pl`): a POST form with given name and surname; each result has "Pokaż grób"
 (show the grave), and the card shows sector / row / place, the photo and everyone in the plot. "0000-00-00" means that the

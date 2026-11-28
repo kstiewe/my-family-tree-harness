@@ -71,6 +71,14 @@ relying on it. (Verified 2026-11.)
   where the signatures were, about one record per scan. A marriage of 1892 can be there although its own unit is not.
 - **One office, two descriptions**: an office may be catalogued twice under neighbouring fonds IDs, one with 0 scans and
   one with scans. Search the office's name and open every hit before you conclude that the books are not online.
+  Later accessions of the same office often get fonds of their own (e.g. "USC Przykładowo" with the older books and scans, then
+  separate fonds of a few years each, without scans); the books after the last accession are still in the civil registry office
+  that took the old office over. Search the name with and without "w" ("Urząd Stanu Cywilnego Przykładowo",
+  "… w Przykładowie"): an office of the same name in another region may fill the first hits.
+- **Which office kept a village's records in 1945–1954**: in the pre-war Polish districts the civil registry followed the
+  rural commune (gmina zbiorowa, 1934–1954). The description of the commune council's fonds ("Gminna Rada Narodowa w …", in its
+  "Dzieje twórcy") lists the commune's villages (gromady); the commune's own civil registry office held the village's births,
+  marriages and deaths of those years, and its successor office (today's gmina) holds them until they pass to the archive.
 - **The office is not always named after the parish**: the civil registry office of a parish village can sit in a
   neighbouring village (Meyers Gazetteer gives the Standesamt of each place, see [gazetteers.md](gazetteers.md)); a fonds
   described as "vacat … włączony do zespołu X" points to the fonds that holds the books of an office that was dissolved.
