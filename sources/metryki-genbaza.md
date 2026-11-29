@@ -100,6 +100,16 @@ PTG photo number. Look at the image before you attach it to the source: the view
   wide. Change the hash to move over the page and take region screenshots.
 - Thumbnails are IIIF images (`…/full/!400,400/0/default.jpg`); larger sizes requested directly answer 403. Use the
   site's viewer, not a workaround.
+- **The viewer can show a photo from another book.** The header names the right file, but the image is a page of a
+  different register, for example a Latin parish book of another decade in the middle of a civil death book. The grid view
+  (`#grid`) still shows the right thumbnails, too small to read. Check the "Nr." and the dates of every page you open against
+  the run of the book. When the image does not fit, try once more after a long break, not over and over, and never work
+  around it by downloading or requesting the image file directly. Log those photos as unread, so that a negative result
+  does not claim to cover them.
+- **A struck-through form with a note in the margin** in a Prussian civil death register is a short record: a stillbirth
+  reported by the midwife ("… ein Kind männlichen Geschlechts geboren … in der Geburt verstorben"), or a death written
+  from an official notice, such as a body found. The header lines of the form are empty, so a reader who checks only the
+  headers misses the surname: read the margin of every struck-through form.
 - Record the viewer address (book folder and number) in the source's `url` and the photo number in `notes`.
 - Interwar Polish civil forms (1920s–1930s) say a lot: a marriage record gives each party's exact date and place of
   birth, residence and religion, and the parents as *zmarły* or *żyjący* (deceased or living) with their residence. A death
