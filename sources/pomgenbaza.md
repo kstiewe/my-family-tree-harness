@@ -103,6 +103,14 @@ applies to (`pgQ` in the helper takes `types` for that, and a regex to keep only
   The mother's surname can be misread as well; in old German hand *St* is easily read as *Śl* or *Sl*. The same baptism in
   another index (e.g. FamilySearch) may carry a father and a different surname. Compare the record numbers: the two indexes
   may attach the father to neighbouring entries (see [familysearch.md](familysearch.md)).
+- **…or the indexer left out the surname of a married couple's first child.** A baptism with only the given name and the
+  mother's maiden name can belong to a couple married a few weeks earlier. Query the mother's maiden name as `spouseLastName`
+  in the same parish for the years just before the baptism. Example: the marriage Jan Kowalski × Anna Nowak is entry 5 of a year,
+  and the baptism "Józef", with no surname and the mother Anna Nowak, is entry 31 of the same year. If the later children of the
+  marriage carry the husband's surname with the same mother, the child is probably theirs. Without the scan this stays at
+  `probable`: the child could also have been born before the marriage, to another father. A later death record that says
+  "parents unknown" does not rule it out either; a son or daughter who reports a death decades later often does not know
+  them.
 
 - **A person under several spellings in one family**: the index keeps each spelling of the record, so the baptisms of
   one man's nine children read Kowalski, Kowalsky, Kowolski, Kowolsky. A search by the child's surname then finds only
