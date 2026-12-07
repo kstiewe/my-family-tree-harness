@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import calendar
 import datetime as dt
 import re
 from dataclasses import dataclass
@@ -50,6 +51,18 @@ class Date:
         y = self.a[0]
         return {"exact": (y, y), "about": (y - 2, y + 2), "before": (None, y), "after": (y, None),
                 "between": (y, self.b[0] if self.b else y)}[self.kind]
+
+    @property
+    def day_bounds(self) -> tuple[YMD | None, YMD | None]:
+        """The first and the last possible day, None on the open side of a "before" or "after" date. As in `bounds`,
+        "about" allows two years either way, and the day, month or year given with "before" or "after" is possible
+        itself: someone last seen alive in 1845 may have died that year."""
+        lo, hi = self.bounds
+        start, end = ((lo, None, None), (hi, None, None)) if self.kind == "about" else (self.a, self.b or self.a)
+        month = end[1] or 12
+        first = (start[0], start[1] or 1, start[2] or 1)
+        last = (end[0], month, end[2] or calendar.monthrange(end[0], month)[1])
+        return None if lo is None else first, None if hi is None else last
 
     @property
     def precise(self) -> bool:

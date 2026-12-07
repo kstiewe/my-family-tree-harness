@@ -155,9 +155,16 @@ The card of every person in `tree.html` opens with a short portrait computed fro
 |---|---|
 | Who they were | occupation events and the `occupation` list in time order (`parobek 1893 → gospodarz 1903`), the rise or fall in standing on the rural ladder (servant, landless, cottager, farmer), the religion |
 | Where they lived | birth, residence/census/emigration events, places of occupation records, the births of the children and the death, in order; consecutive records of one place merged (`1850–1872 Przykładowo`), the distance of each move in km, a click shows the place on the map; a wedding in a parish church is told with the place of residence of its time |
-| Whom they lived with | each marriage: date and place, ages of both, children (and how many died in childhood), how long it lasted and how it ended, how long until the next marriage (`widowed on …; remarried 5 months later`), witnesses |
+| Whom they lived with | each marriage: date and place, ages of both, children (and how many died in childhood), how long it lasted and how it ended (when it is certain which spouse died first, see below), how long until the next marriage (`widowed on …; remarried 5 months later`), witnesses |
 | Worth knowing | age at death and its cause (and the age the record gives when it differs), children who died in childhood, ages at the first and the last child, place among the siblings, the longest-lived of a surname line or of the proband's ancestors, the first of a line to leave the home area (≥ 50 km), military service, emigration, signature, godparents, spellings, languages of the records |
 | The times they lived in | the partition of the person's places and the great events of history during the life, with the age (a general list in `familytree/history.py`) |
+
+The death that ended a marriage is named only when it is certain which spouse died first: the last
+possible day of that death is not after the first possible day of the other one (`"~1850"` counts as
+1848–1852; `<` and `>` include the day, month or year given), or the other spouse is living, married
+again or had a child later. Otherwise the card leaves out the end and the length of the marriage — also
+when the other spouse has no date of death. Other proof, such as a death record that names the widow,
+goes into the survivor's `death`: `{date: ">1931-03-03"}` means that she was alive on that day.
 
 A quote follows: the person's `quote`, else a sentence of a family account (`type: oral`) or of
 the person's own record that names them. Every item carries footnote numbers of its sources;

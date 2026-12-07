@@ -177,9 +177,110 @@ class SampleSummary(unittest.TestCase):
         i18n.set_language("en")
 
 
+class MarriageEnd(unittest.TestCase):
+    """The card names the death that ended a marriage only when it is certain which spouse died first."""
+
+    def setUp(self):
+        i18n.set_language("en")
+
+    def cards(self, changes: dict[str, dict], *pids: str, public: bool = False) -> list[list[str]]:
+        """What the cards of some persons say about the length and the end of their marriages, after changes to records
+        of the sample family."""
+        tree = Tree(EXAMPLE / "data")
+        for rid, fields in changes.items():
+            (tree.persons if rid.startswith("I") else tree.families)[rid].update(fields)
+        return [[it["t"] for ln in row(person_summary(tree, pid, public), "with")["more"] for it in ln["items"]
+                 if re.search("lasted|ended|widowed", it["t"])] for pid in pids]
+
+    def couple(self, husband: str | None, wife: str | None) -> list[list[str]]:
+        """The cards of Józef Kowalski and his wife Helena (married in 1932, a son in 1935) with other dates of death;
+        None: died, but the date is not known."""
+        return self.cards({"I0009": {"death": {"date": husband}}, "I0010": {"death": {"date": wife}}}, "I0009", "I0010")
+
+    def test_two_exact_dates(self):
+        self.assertEqual(self.couple("1961-08-13", "1983-02-06"),
+                         [["lasted c. 29 years", "ended with his death on 13 Aug 1961"],
+                          ["lasted c. 29 years", "ended with the death of her husband on 13 Aug 1961"]])
+        self.assertEqual(self.couple("1983-02-06", "1961-08-13"),
+                         [["lasted c. 29 years", "ended with the death of his wife on 13 Aug 1961"],
+                          ["lasted c. 29 years", "ended with her death on 13 Aug 1961"]])
+        self.assertEqual(self.couple("1961-08-13", "1961-08-13"),
+                         [["lasted c. 29 years", "ended with the death of his wife on 13 Aug 1961"],
+                          ["lasted c. 29 years", "ended with the death of her husband on 13 Aug 1961"]])
+
+    def test_nothing_is_told_when_the_order_is_unknown(self):
+        for a, b in ((">1944-05-11", "1957..1968"),                           # alive in 1944, and that is all
+                     (">1944-05-11", ">1957-03-04"), (">1944", ">1944"),
+                     ("<1968", "1957-03-04"), ("<1968", "<1957"),
+                     ("1957..1968", "1957..1968"), ("1957..1962", "1960..1968"), ("1957..1968", "1960-05-11"),
+                     ("1961", "1961"), ("1961", "1961-08-13"), ("1961-08", "1961-08-13"),
+                     ("~1960", "1962-08-13"), ("~1960", "~1964")):            # about: two years either way
+            for husband, wife in ((a, b), (b, a)):
+                with self.subTest(husband=husband, wife=wife):
+                    self.assertEqual(self.couple(husband, wife), [[], []])
+
+    def test_ranges_and_open_dates_that_settle_the_order(self):
+        for husband, wife, told in (("1957..1962", "1983-02-06", "1957–1962"),
+                                    ("1957..1962", ">1963", "1957–1962"),
+                                    ("1961-08-13", ">1961-08-13", "13 Aug 1961"),          # his record names the widow
+                                    ("<1961-08-13", "1961-08-13", "before 13 Aug 1961"),   # her record: a widow
+                                    ("1961-07", "1961-08", "Jul 1961"),
+                                    ("~1960", "1963", "c. 1960")):
+            with self.subTest(husband=husband, wife=wife):
+                his, hers = self.couple(husband, wife)
+                self.assertEqual(his[-1], f"ended with his death on {told}")
+                self.assertEqual(hers[-1], f"ended with the death of her husband on {told}")
+
+    def test_a_remarriage_in_the_years_of_the_death(self):
+        ranges = {"I0023": {"death": {"date": "1897..1900"}}, "F0011": {"marriage": {"date": "1897..1900"}}}
+        jakub, = self.cards(ranges, "I0022")
+        self.assertEqual(jakub[:3], ["lasted c. 5 years", "ended with the death of his wife on 1897–1900",
+                                     "He was widowed on 1897–1900"])          # and not "remarried the same year"
+        jakub, = self.cards({"I0023": {"death": {"date": ">1899-02-10"}}}, "I0022")
+        self.assertEqual(jakub[0], "lasted 25 years")                        # the second marriage: nothing on the first
+
+    def test_a_spouse_without_a_date_of_death(self):
+        self.assertEqual(self.couple("1961-08-13", None), [[], []])
+        self.assertEqual(self.couple(None, "1961-08-13"), [[], []])
+        self.assertEqual(self.cards({"I0011": {"death": {"date": "1961-08-13"}}}, "I0011"), [[]])     # wife unknown
+        widow = {"I0009": {"death": {"date": "1961-08-13"}}, "I0010": {"death": None, "living": True}}
+        his, hers = self.cards(widow, "I0009", "I0010")
+        self.assertEqual(his[-1], "ended with his death on 13 Aug 1961")
+        self.assertEqual(hers[-1], "ended with the death of her husband on 13 Aug 1961")
+        self.assertEqual(self.cards(widow, "I0009", public=True), [[]])      # no dates of a marriage to a living person
+
+    def test_a_later_wedding_or_child_shows_who_survived(self):
+        told = ["lasted 5 years", "ended with the death of his wife on 10 Feb 1899",
+                "He was widowed on 10 Feb 1899; remarried 5 months later (15 Jul 1899)",
+                "lasted 25 years", "ended with the death of his wife on 20 Jan 1925",
+                "He was widowed on 20 Jan 1925; remarried 14 months later (11 Apr 1926)"]
+        for death in (None, {"date": "<1935"}, {"date": ">1893"}):
+            with self.subTest(death=death):
+                self.assertEqual(self.cards({"I0022": {"death": death}}, "I0022"), [told])
+        no_weddings = {"I0022": {"death": None}, "F0011": {"marriage": None}, "F0012": {"marriage": None}}
+        jakub, = self.cards(no_weddings, "I0022")                             # a son of the second wife in 1903
+        self.assertEqual(jakub, told[:2] + ["He was widowed on 10 Feb 1899"])
+        jakub, = self.cards(no_weddings | {"I0029": {"birth": {"date": "1899-11-30"}}}, "I0022")
+        self.assertEqual(jakub, [])                                           # a father may die before the birth
+        his_death = [["ended with his death on 1910"], ["ended with the death of her husband on 1910"]]
+        self.assertEqual(self.cards({}, "I0018", "I0019"), his_death)         # a son in 1912 shows that she survived
+        dates = {"I0019": {"death": {"date": "1911-01"}}, "I0013": {"birth": {"date": "1912-06"}}}
+        self.assertEqual(self.cards(dates, "I0018", "I0019"), his_death)      # but not that he lived on after 1910
+
+
 class Helpers(unittest.TestCase):
     def setUp(self):
         i18n.set_language("en")
+
+    def test_possible_days_of_a_date(self):
+        days = lambda text: parse_date(text).day_bounds
+        self.assertEqual(days("1850-03-12"), ((1850, 3, 12), (1850, 3, 12)))
+        self.assertEqual(days("1852-02"), ((1852, 2, 1), (1852, 2, 29)))
+        self.assertEqual(days("1850"), ((1850, 1, 1), (1850, 12, 31)))
+        self.assertEqual(days("~1850"), ((1848, 1, 1), (1852, 12, 31)))
+        self.assertEqual(days("<1870"), (None, (1870, 12, 31)))
+        self.assertEqual(days(">1845-06"), ((1845, 6, 1), None))
+        self.assertEqual(days("1848..1852-04"), ((1848, 1, 1), (1852, 4, 30)))
 
     def test_intervals(self):
         d = parse_date
@@ -188,6 +289,13 @@ class Helpers(unittest.TestCase):
         self.assertEqual(after(d("1890"), d("1893")), "about 3 years later")
         self.assertEqual(after(d("1890"), d("1890")), "the same year")
         self.assertIsNone(after(d("1893"), d("1890")))
+        self.assertEqual(after(d("1890"), d("1890-05")), "the same year")
+        self.assertIsNone(after(d("1890-05"), d("1890-03")))
+        self.assertEqual(after(d("1881..1884"), d("1886")), "about 4 years later")
+        for a, b in (("1881..1884", "1881..1884"), ("1881..1884", "1882"), ("1882-05", "1881..1884"),
+                     ("1882", "~1883"), ("~1882", "~1882"), ("1882-05", "1882-06..1883")):
+            with self.subTest(a=a, b=b):
+                self.assertIsNone(after(d(a), d(b)))                          # the dates do not tell how long
 
     def test_sentences_of_a_transcription(self):
         text = "Nr. 12. Musterau am 3. März 1880. Vor dem\nStandesbeamten erschien der Arbeiter\nMichael Nowak. Ende."
