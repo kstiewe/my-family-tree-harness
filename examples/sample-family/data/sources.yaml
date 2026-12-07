@@ -92,7 +92,7 @@
 
 - id: S0010
   type: marriage_record
-  title: "Marriage record no. 41/1893, Roman Catholic parish of Wzorcowo (Jakub Kowalski × Rozalia Nowicka)"
+  title: "Marriage record no. 41/1893, Roman Catholic parish of Wzorcowo (Jakub Kowalski × Rozalia Wzorecka)"
   parish: P0002
   year: 1893
   act: "41"
@@ -103,7 +103,7 @@
     Состоялось в деревне Взорцово 8 ноября 1893 года … Якуб Ковальский, холостой, 20 лет, батрак,
     жительствующий в деревне Пшикладово, сын Антония и Марианны … и Розалия Новицкая, девица, 19 лет …
     Акт сей … прочитан, Нами только подписан, так как новобрачные неграмотны.
-  notes: "Witnesses: Antoni Kowalski (father of the groom) and Józef Nowicki. The Julian date is in the record."
+  notes: "Witnesses: Antoni Kowalski (father of the groom) and Józef Wzorecki. The Julian date is in the record."
 
 - id: S0011
   type: baptism_record
@@ -187,8 +187,8 @@
   quality: index
   accessed: "2026-01-12"
   transcription: |
-    B 1894 | 88 | Jan | Kowalski | Jakub | Rozalia Nowicka | Przykładowo
+    B 1894 | 88 | Jan | Kowalski | Jakub | Rozalia Wzorecka | Przykładowo
     D 1894 | 102 | Jan | Kowalski | 3 m. | Przykładowo
-    B 1899 | 14 | Józefa | Kowalska | Jakub | Rozalia Nowicka | Przykładowo
-    D 1899 | 19 | Rozalia | Kowalska z d. Nowicka | 25 | Przykładowo
+    B 1899 | 14 | Józefa | Kowalska | Jakub | Rozalia Wzorecka | Przykładowo
+    D 1899 | 19 | Rozalia | Kowalska z d. Wzorecka | 25 | Przykładowo
     D 1899 | 31 | Józefa | Kowalska | 24 d. | Przykładowo

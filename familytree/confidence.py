@@ -363,7 +363,7 @@ class Confidence:
 
         Strict on purpose (a false "no" is better than a false "yes"): both parents must be named after a word that
         opens the statement of the parents ("son of", "Sohn des", "filius", "сын" …) — or one parent with the surname
-        when the family has only one — or, in an index row, side by side ("| Jakub | Rozalia Nowicka"). A name found
+        when the family has only one — or, in an index row, side by side ("| Jakub | Rozalia Wzorecka"). A name found
         only somewhere in the text (a witness, the priest, another person's parents) does not count. A contradiction
         is a statement of the parents where one parent matches and the other has a name that starts with another letter
         than every form of the family's name (Latin, German and Russian forms considered). None: no transcription."""

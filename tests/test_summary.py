@@ -96,7 +96,7 @@ class SampleSummary(unittest.TestCase):
         end = next(ln for ln in w["more"] if ln["k"] == "end")
         self.assertEqual(end["n"], "aged 25, cause: puerperal fever")
         self.assertEqual([ln["num"] for ln in w["more"] if ln["k"] == "marriage"], [1, 2, 3])
-        self.assertIn("witnesses: Antoni Kowalski, father of the groom; Józef Nowicki", lines)
+        self.assertIn("witnesses: Antoni Kowalski, father of the groom; Józef Wzorecki", lines)
 
     def test_facts_computed_from_the_data(self):
         facts = texts(row(self.jakub, "facts")["more"])

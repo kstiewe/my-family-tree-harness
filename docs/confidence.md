@@ -58,7 +58,7 @@ marriage is always indirect. For a birth date, an age in another record is indir
 must be named in the statement of the parents — after "syn / córka", "Sohn / Tochter des",
 "filius / filia", "сын / дочь", "son / daughter of", "spłodzone z" and the like — or, when the
 family has one parent, that parent with the surname; in an index row the two names may stand side
-by side ("| Jakub | Rozalia Nowicka"). Names found elsewhere in the text (witnesses, the priest,
+by side ("| Jakub | Rozalia Wzorecka"). Names found elsewhere in the text (witnesses, the priest,
 other people's parents) do not count. Given names are matched by their first letters, Latin and
 Cyrillic spellings included, also the forms in `variants`.
 
