@@ -56,6 +56,10 @@ the workspace `places.yaml` notes).
 - **Check the mother's age** before accepting parents found through a sibling: a mother born in 1860
   for a child of 1908 suggests the child belongs to the next generation (a son of the couple), not to
   the couple itself.
+- **Children who moved away**: search the family's surname with the mother's maiden name as the second surname
+  (`search_lastname2`) over the whole region and all three types. Marriages and deaths in other parishes that name the same two
+  surnames are brothers and sisters, and their records can name the home village. Repeat with the spellings of the maiden name
+  you have seen: the second surname has variants too. (Checked 2026-12.)
 - **Children of a known father across a big surname result**: search the surname alone for a range of
   years (e.g. births "Kowalski" 1900–1926, hundreds of rows), then type the father's given name into
   the table's own "Szukaj:" box. The filter runs on the server over all columns of the result (child,
@@ -80,6 +84,12 @@ the workspace `places.yaml` notes).
   on the server by any visible column, such as the parish; `.dataTables_info` then says "filtering from N in total", so
   hits can be counted without paging. The filter does not cover the "Uwagi" icon. `near=1` needs the ID of a parish of
   the *same* type (births, marriages or deaths) as the query.
+- **A whole village at once, with a map of its scans**: where a parish kept each village in its own section of the book, query
+  the parish ID with an empty surname and a span of years, then filter the table by the village (`&searchtable=Przykładowo`).
+  Every indexed entry of the village comes up, however its surname was misread, and the scan links show on which images the
+  village stands in each year, so its pages can be read in order. The years listed for a parish do not hold for every village
+  in it: a village can be missing for ten years of an indexed parish, and those years are found only on the scans.
+  (Checked 2026-12.)
 - **What "Uwagi" holds depends on the parish**: in one parish a 20th-century death carries the full birth date or the
   maiden name, in another only the age ("8 d", "10 m"). Read two or three rows before building a search on it. In
   marriages of the German period it may hold the spouses' places of residence in German spelling ("Przykładowo

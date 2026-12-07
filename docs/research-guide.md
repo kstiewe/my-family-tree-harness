@@ -77,13 +77,14 @@ and without ages. Source `language`: `pl` before 1868, `ru` after, `la` before 1
 online. Church books are in the diocesan archives. Source `language`: usually `la` for Catholic
 books, `de` for Protestant books and the Standesamt.
 
-**Austrian partition (Galicia).** Parishes kept the registers, from 1784 in tabular form, in Latin.
-There are few duplicates in the state archives: search diocesan archives and parishes, for Eastern
-Galicia AGAD in Warsaw and the archives in Lviv.
+**Austrian partition (Galicia).** Parishes kept the registers, from 1784 in tabular form, in Latin, and
+sent yearly copies to the consistory. For the west search diocesan archives and parishes; for Eastern
+Galicia the books in AGAD and the consistory copies in Lviv are online without a login, see
+sources/regions/galicia.md.
 
 **Eastern borderlands.** Parish registers from the lands east of the Bug are in AGAD (Warsaw);
-younger civil records from these lands are kept by the civil registry office of Warsaw (Archiwum
-Akt Zabużańskich). Abroad: Lviv (CDIAL), Vilnius (LVIA), Minsk (NIAB).
+younger civil records from these lands are kept by the civil registry office of Warsaw ("księgi
+zabużańskie", list of books online). Abroad: Lviv (CDIAL), Vilnius (LVIA), Minsk (NIAB).
 
 ## Reading records
 

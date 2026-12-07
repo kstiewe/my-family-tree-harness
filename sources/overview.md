@@ -33,8 +33,9 @@ the years are not indexed, not that the record does not exist.
 - **Diocesan archives**: original parish books, especially before 1808 and from the Austrian and
   Prussian partitions. Contact by e-mail; searches are often paid.
 - **Parishes**: younger books, or books never deposited in an archive.
-- **AGAD (Warsaw)**: parish registers from the lands east of the Bug.
-- **Archives abroad**: Lviv (CDIAL), Vilnius (LVIA), Minsk (NIAB).
+- **AGAD (Warsaw)**: parish registers from the lands east of the Bug, inventories and scans online without a login;
+  [guide](regions/galicia.md).
+- **Archives abroad**: Lviv (CDIAL; scans online without a login, [guide](regions/galicia.md)), Vilnius (LVIA), Minsk (NIAB).
 
 ## Places and parishes
 
@@ -47,7 +48,7 @@ See [gazetteers.md](gazetteers.md).
   moves.
 - **Censuses, residence registers, land/mortgage and notarial records, commune records.**
 - **Military and wars**: Central Military Archives (Polish Army soldiers),
-  [straty.pl](https://straty.pl) (victims of WW2), [Arolsen Archives](https://arolsen-archives.org)
+  [straty.pl](https://straty.pl) (victims of WW2 and forced labourers, often with their parents; [guide](straty-pl.md)), [Arolsen Archives](https://arolsen-archives.org)
   (forced labour, camps, Wehrmacht conscripts in post-war lists, DP files; [guide](arolsen.md)), the IPN archive inventory ([guide](ipn-inventory.md)); German loss lists 1914–1919 ([german-sources.md](german-sources.md)).
 - **Newspapers and address books** of the 1920s–1930s (digital libraries with full text): weekly civil
   registry reports, obituaries, court reports, residents by street; [digital-libraries.md](digital-libraries.md).

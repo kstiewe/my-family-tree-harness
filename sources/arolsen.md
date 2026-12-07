@@ -44,6 +44,11 @@ persons (DP) after 1945. Free, no account.
 - **Tracing and documentation (T/D) cases** created in the 1990s–2000s (compensation claims) often
   show no images ("parts of the file are not displayed for data protection reasons"); the title
   still gives the name, the date of birth and sometimes a later married name.
+- **Relatives can ask for the documents of such a case free of charge** with the form at
+  [arolsen-archives.org/en/search-explore/inquiries](https://arolsen-archives.org/en/search-explore/inquiries): give the T/D
+  number, the date of birth and the kinship. The site speaks of 6 months on average and 14 at most (checked 2026-12). Prepare
+  the text for the user, who sends it. The same claim may have a card with the parents' names on straty.pl
+  ([straty-pl.md](straty-pl.md)).
 
 ## What the documents give
 
