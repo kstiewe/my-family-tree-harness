@@ -443,6 +443,7 @@ my-family-tree-harness/
 | [german-sources](sources/german-sources.md) | CompGen: Verlustlisten (WWI casualty lists), address books, GEDBAS; German gazetteers |
 | [graves](sources/graves.md) | grave databases (Grobonet, eCmentarze …) |
 | [gazetteers](sources/gazetteers.md) | finding villages and their parishes |
+| [regions/galicia](sources/regions/galicia.md) | Galicia / Austrian partition, mostly the part in today's Ukraine |
 | [regions/pomerania](sources/regions/pomerania.md) | Pomerania / former West Prussia |
 
 The toolkit targets research in Polish lands across all three partitions. The guides are meant to
