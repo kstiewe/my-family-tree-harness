@@ -35,17 +35,34 @@ the workspace `places.yaml` notes).
 ## Reading the results page
 
 - The visible table is `table.tablesearch`; the counter `.dataTables_info` says "Pozycje od 1 do N z N".
+- **A zero needs a settled counter.** Read in a hidden frame, the table first shows "Pozycji 0 z 0 dostępnych" before the
+  server's rows arrive. Accept a zero only when the counter has stayed the same for a few seconds after the frame loaded;
+  a loop that stops at the first counter with a digit records false zeros (checked 2026-11).
 - **"Uwagi" (remarks: age, year of birth, maiden name) are not cell text** but the `title` of an image
   `img[title^="Uwagi"]` in the last column — `innerText` of the row does not show them (checked 2026-11).
 - The `title` of another icon says where the books are kept ("Miejsce przechowywania ksiąg"); the
   link to a scan is an `<a>` containing `img[src*="/s.png"]`.
 - Helper: [geneteka-rows.js](geneteka-rows.js) returns rows with remarks and scan links.
+- **At most 50 rows per request** (checked 2026-11): a longer page length (`page.len(500)` in the console, or `rpp2=500` in
+  the URL) still brings 50 rows from the server — the counter says "Pozycje od 1 do 412" while the table holds 50. Narrow the
+  years (or the parish, with `searchtable=`) until the result fits in 50 rows instead of paging through it from a script; for
+  an overview of where a surname occurs, a few year ranges of the exact search are enough.
 
 ## Techniques
 
+- **The years of a parish are the union of its books.** One parish in Geneteka can merge the books of several villages (a
+  mother parish and a daughter church, or two villages that kept separate books). The range from `--parishes` ("B 1819–1921")
+  then holds for the union only. Check the "Miejscowość" column and the record numbers: if after some year only one village
+  appears, with small record numbers, the other village's books are not indexed for those years, and a zero says nothing
+  about a person born there. The scan sites list the units (books) and their years — compare.
 - Without `exac=1` the search adds many spelling variants (Kowalski → Kowalewski …). For a surname
   overview use the exact mode; for finding a person, try both.
 - A given name in the query also matches some foreign forms of the name.
+- **A widow is indexed under her late husband's surname.** In a remarriage the bride's surname column can hold her previous
+  married name, and "Uwagi" adds "ona: z d. Nowak, wdowa po Jan Kowalski" (the groom: "wdowiec po …"). A couple found by the
+  bride's given name and the groom's surname ("Józef Przykładny × Anna Kowalska, 1911") may thus be a widower of 55 and a widow
+  of 46 — unlikely parents of a child born a year later. Read the remarks before you rank candidates, then search both earlier
+  marriages (as a couple, with the maiden name) to complete the picture.
 - 20th-century deaths often have the age or the year of birth in "Uwagi" (married women: the
   maiden name). Listing all deaths of a surname in a region and period, without a given name,
   finds children who died young.
@@ -104,3 +121,28 @@ the workspace `places.yaml` notes).
 - **A calligraphic capital Ł can be indexed as G** ("Gukowski" for Łukowski). When a known surname gives no
   hit, search the parish for the given name and the year alone and read every surname, or read the register at the end of
   the year on the scan.
+
+## Linked scans (Skanoteka, metryki.genealodzy.pl)
+
+- The scan link of a row opens the unit (one book) with its list of files; a file page draws the image on a canvas, so a
+  screenshot of the page is small. The full-resolution JPEG (about 3000 × 4700 px) is the
+  `metbox….genealodzy.pl/metryka_get.php?dir=…&znak=…&plik=NNN.JPG` link in the page source, and the
+  `…/metryka_get.php?op=download…` link saves the file into the browser's download folder — move it into `research/skany/…`
+  and attach it with `file`. Do not print these links: they carry tokens.
+- Books are chronological: estimate the file from the unit's years (121 files for 1918–1945 ≈ 4 per year, fewer in war years),
+  open it, read the year in the page header and step from there.
+- **The download tokens belong to the unit.** The `dir` and `znak` of the `op=download` link are the same for every file of one
+  unit; only `plik=NNN.JPG` changes, so one file page is enough to fetch any file of the book (keep the tokens out of notes).
+  Downloading the full JPEG and reading crops of it (the record-number column, one record) is faster than the canvas viewer.
+- **Gaps in the file numbers are not always gaps in the book.** A unit can list files 001–178 with some numbers missing; compare
+  the page numbers printed on neighbouring files. Pages that follow on (file 012 = pp. 40–41, file 015 = pp. 42–43) mean only
+  skipped numbers; a jump (file 050 = pp. 98–99, file 053 = pp. 102–103) means unphotographed pages — records on them exist only
+  as index entries. A spread may also be photographed twice (once with an inserted slip lifted).
+- **A baptism with a marriage note links two records.** A margin note such as "Copul. die 12/XI 908" on a baptism confirms that
+  the groom of that marriage is this child — the strongest tie between a birth and a later marriage of a common name.
+- **Lubgens photos** (`fotolubgens.lubgens.eu`), linked from some rows of the south-eastern regions, can be direct JPEG links to
+  photographed civil-registry books (`…/USC_<office>/…/<book>/<n>.jpg`): the file opens and saves as is.
+- **Galician marriage books** (Austrian partition; Latin printed forms "Liber copulatorum" from about 1900) give the groom's
+  and the bride's date and place of birth ("natus hic 4/III 1893"), age, house number and parents. That is enough to tell
+  namesakes apart: a groom with the right name and the right parents' surnames, but born three years before the person on the
+  gravestone, is someone else. A marriage a few days after a child's birth may come with a legitimation note in the margin.
