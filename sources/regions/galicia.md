@@ -27,7 +27,8 @@ archives. See also docs/research-guide.md, "What survived where".
 | **Archiwum Abpa Eugeniusza Baziaka**, Kraków | about 3,000 Latin books of the Lviv archdiocese, 16th–20th century, and name indexes of some parishes | inventory as a PDF; questions by e-mail; microfilms in the reading room |
 | **State Archive in Przemyśl** | books from places that are in Poland today, and copies from parishes of the Lviv archdiocese (fonds 56/2436, 138 units) | [Szukaj w Archiwach](../szukajwarchiwach.md), scans without a login |
 | **Archdiocesan archive in Przemyśl** | the Latin diocese of Przemyśl | by e-mail |
-| **State archives in Ternopil, Ivano-Frankivsk, Lutsk, Rivne** | possibly the years missing everywhere else | not used yet |
+| **State Archive of Ternopil Oblast** (ДАТО) | the village books kept in the parishes until 1939: Latin and Greek Catholic, often from 1784, exactly the years missing in AGAD and Lviv | inventories online; a few books scanned; the rest by request or on FamilySearch films |
+| **State archives in Ivano-Frankivsk, Lutsk, Rivne** | possibly the years missing everywhere else | not used yet |
 | **CAAK**, Kraków | scans from church archives: old registers of some Kraków parishes, about 40 parishes of the Bielsko-Żywiec diocese | online, no login |
 
 AGAD's [leaflet](https://agad.gov.pl/wp-content/uploads/2020/12/ulotka_metrykalne.pdf) gives the addresses and adds that
@@ -104,6 +105,31 @@ write down for each village which archive has which years, and keep the gaps in 
 - **One unit binds several years and all the villages of the parish.** The first time you page through it, write down which
   image starts which year, village and type of record; everyone who comes back later needs that map.
 - The image numbers that some Geneteka rows give for FamilySearch films are not the image numbers of this viewer.
+
+## The archive in Ternopil (ДАТО)
+
+Державний архів Тернопільської області holds the parish books that stayed in the eastern part of the old Tarnopol voivodeship:
+village books of the Latin and the Greek Catholic parishes, many of them from 1784, i.e. the originals whose yearly copies are
+in Lviv and whose other years are in AGAD. When a village has a gap in both, look here.
+
+- **Inventories on Wikimedia Commons.** The archive uploads inventories and some books as PDFs to Commons, category
+  "Funds of State Archive of Ternopil Oblast". Fonds 485 (Roman Catholic deanery offices, 1784–1943) and 487 (Greek Catholic
+  offices) are the parish registers of Galicia; 484, 486 and 426 are Orthodox and Latin books of the former Volhynian
+  district of Kremenets. The inventory of a fonds is "ДАТО фонд 485 опис 1.pdf" and so on; each unit is described as
+  "Метрична книга про народження/шлюб/смерть … с. <village> за <years> рр. <old county> – <today's raion>".
+- **Search the inventory as text.** `pdftotext -layout` gives a usable text; search for the Ukrainian stem of the village
+  (Przykładowo → Прикладов) and of the parish seat, because a unit often binds the books of several villages. One unit can be
+  a single village's births and deaths over a hundred years — the whole gap at once.
+- **Which books are scanned.** Commons lists files by name: `action=query&list=allimages&aiprefix=ДАТО_485&ailimit=500` on
+  `https://commons.wikimedia.org/w/api.php` gives every file of fonds 485. In 2026 only a few dozen books of fonds 485 and 487
+  were online; the file name starts with the signature ("ДАТО 485-1-22 …"). Keep the requests few and slow: the API answers
+  429 to bursts.
+- **FamilySearch filmed much of the archive.** A list of the villages filmed in the oblast (torugg.org, "Villages Filmed by
+  the LDS in The Ternopil Oblast") names the deanery registers it used. The catalogue needs a signed-in account; look there
+  first, before you write to the archive.
+- **Writing to the archive.** The address in older directories (te.archives.gov.ua) no longer resolves (2026). The postal
+  address is in the EHRI directory. Ask in Ukrainian, name fonds, inventory and unit, the persons and years, and ask for the
+  cost and for digital copies.
 
 ## Civil registry office of Warsaw: the younger books
 
