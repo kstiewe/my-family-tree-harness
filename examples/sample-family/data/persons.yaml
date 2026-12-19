@@ -231,6 +231,7 @@
   sex: F
   living: false
   birth: {date: "~1868", sources: [S0016]}
+  death: {date: ">1931-03-03", sources: [S0013], note: "alive when Jakub died: the record calls him her husband"}
 
 - id: I0026
   given: Jan

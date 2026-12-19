@@ -87,6 +87,10 @@ def _key(d: Date | None) -> tuple[int, int, int] | None:
     return sort_key(d.a) if d else None
 
 
+def _first(d: Date | None) -> tuple[int, int, int] | None:
+    return d.day_bounds[0] if d else None
+
+
 def age_between(a: Date | None, b: Date | None) -> Age | None:
     """The age at date b of someone born at date a; exact when both dates are known to the day."""
     if not a or not b or not a.precise or not b.precise:
@@ -115,7 +119,8 @@ def age_text(a: Age) -> str:
 
 
 def after(a: Date, b: Date) -> str | None:
-    """How long after date a date b came: "5 months later", "2 years later", "the same year"."""
+    """How long after date a date b came: "5 months later", "2 years later", "the same year". None when b came first or
+    the dates do not tell: one is open or a wide range, or their possible days overlap ("1881..1884" and "1882")."""
     x, y = _day(a), _day(b)
     if x and y:
         if y < x:
@@ -126,10 +131,13 @@ def after(a: Date, b: Date) -> str | None:
         if months < 24:
             return trn("{n} month later|{n} months later", max(months, 1))
         return trn("{n} year later|{n} years later", months // 12)
-    if not (a.precise and b.precise) or b.year < a.year:
+    if not (a.precise and b.precise):
         return None
-    if b.year == a.year:
+    (a1, a2), (b1, b2) = a.day_bounds, b.day_bounds
+    if a1[0] == a2[0] == b1[0] == b2[0] and a1 <= b2:
         return tr("the same year")
+    if a2 > b1 or a.year == b.year:
+        return None
     return trn("about {n} year later|about {n} years later", b.year - a.year)
 
 
@@ -278,6 +286,26 @@ class Context:
         if recorded is not None and death:
             return Age(recorded, True)
         return age
+
+    def outlived(self, pid: str, death: Date) -> bool:
+        """Whether a person certainly lived until another person's `death`, whatever days the dates stand for. A living
+        person did. Anyone else did when the last possible day of that death is not after a day they reached: the first
+        possible day of their own death, a wedding or the birth of a child (for a father a year before it)."""
+        t, p = self.tree, self.tree.persons[pid]
+        own = t.date(p, "death") or t.date(p, "burial")
+        if not own and t.living(pid):
+            return True
+        reached = [_first(own)]
+        for fid in t.spouse_in.get(pid, []):
+            f = t.families[fid]
+            father = f.get("husband") == pid
+            reached.append(_first(t.date(f, "marriage")))
+            for c in f.get("children") or []:
+                if born := _first(t.date(t.persons[c], "birth") or t.date(t.persons[c], "baptism")):
+                    reached.append((born[0] - father, *born[1:]))
+        # a wedding or a birth after the person's own death is an error in the data, not a day they reached
+        last, own_last = death.day_bounds[1], own.day_bounds[1] if own else None
+        return last is not None and any(day and last <= day and (not own_last or day <= own_last) for day in reached)
 
     def stays(self, pid: str) -> list[Stay]:
         """The places of a person's life in order — birth, residences, marriages, births of the children, death —
@@ -701,14 +729,15 @@ class Summary:
         return text
 
     def marriage_end(self, u: Union, own_death: Date | None) -> tuple[dict | None, Date | None, bool]:
-        """How a marriage ended: (the line telling it, its date, whether this person was widowed)."""
+        """How a marriage ended: (the line telling it, its date, whether this person was widowed). Nothing is told when
+        it is not certain which spouse died first."""
         t = self.t
         if div := t.date(u.family, "divorce"):
             return (self.line("divorce", [self.item(tr("divorced on {date}", date=div.text()))],
                               sources=t.ev(u.family, "divorce").get("sources")), div, False)
         sp = t.persons.get(u.spouse or "")
         sd = None if not sp or self.ctx.hidden(u.spouse) else t.date(sp, "death") or t.date(sp, "burial")
-        if sd and (not own_death or _key(sd) <= _key(own_death)):
+        if sd and self.ctx.outlived(self.pid, sd):
             sev = t.ev(sp, "death") or t.ev(sp, "burial")
             notes = [age_text(a)] if (a := self.ctx.ages.get(u.spouse)) else []
             if sev.get("cause"):
@@ -716,7 +745,7 @@ class Summary:
             text = tr(self.g("ended with the death of his wife on {date}", "ended with the death of her husband on {date}",
                              "ended with the death of the spouse on {date}"), date=sd.text())
             return self.line("end", [self.item(text)], note=", ".join(notes), sources=sev.get("sources")), sd, True
-        if own_death and not u.hidden:
+        if own_death and sp and not u.hidden and self.ctx.outlived(u.spouse, own_death):
             text = tr(self.g("ended with his death on {date}", "ended with her death on {date}",
                              "ended with the person's death on {date}"), date=own_death.text())
             return self.line("end", [self.item(text)]), own_death, False
